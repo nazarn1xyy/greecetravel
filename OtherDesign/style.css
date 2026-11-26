@@ -1,0 +1,283 @@
+/* 
+==================================================
+   GOOGLE FONTS & BASE
+================================================== 
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    /* Colors */
+    --color-obsidian-ink: #000D10; /* very dark blue/black */
+    --color-copper-clay: #BC7155; /* Subtle accent */
+    --color-marble-white: #FFFFFF;
+    --color-dusk-blue-black: #0f0f1c;
+    --color-midnight-slate: #151623;
+    --color-ash-gray: #7D8081;
+    --color-bone: #E5E1D8;
+
+    /* Typography */
+    --font-heading: 'Playfair Display', serif;
+    --font-primary: 'Inter', -apple-system, system-ui, sans-serif;
+    
+    /* Spacing */
+    --spacing-11: 11px; --spacing-13: 13px; --spacing-15: 15px; 
+    --spacing-16: 16px; --spacing-17: 17px; --spacing-21: 21px; 
+    --spacing-22: 22px; --spacing-23: 23px; --spacing-31: 31px; 
+    --spacing-36: 36px; --spacing-38: 38px; --spacing-53: 53px; --spacing-60: 60px; 
+    --spacing-68: 68px; --spacing-119: 119px;
+
+    /* Layout */
+    --page-max-width: 1200px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-marble-white);
+    color: var(--color-obsidian-ink);
+    line-height: 1.61;
+    font-size: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Classes */
+.caption { font-size: 17px; line-height: 1.61; letter-spacing: 0.2px; }
+.body { font-size: 20px; line-height: 1.61; }
+.subheading { font-family: var(--font-heading); font-size: 23px; line-height: 1.2; font-weight: 400; }
+.heading-sm { font-family: var(--font-heading); font-size: 30px; line-height: 1.1; font-weight: 400; }
+.heading { font-family: var(--font-heading); font-size: 37px; line-height: 1.1; font-weight: 400; }
+.heading-lg { font-family: var(--font-heading); font-size: 52px; line-height: 1.09; letter-spacing: -1px; font-weight: 400; }
+.display { font-family: var(--font-heading); font-size: 90px; line-height: 1; letter-spacing: -1.5px; font-weight: 400; }
+.wordmark { font-size: 32px; line-height: 1; letter-spacing: -1px; font-weight: 400; }
+
+@media (max-width: 768px) {
+    .wordmark { font-size: 80px; letter-spacing: -2px; }
+    .display { font-size: 40px; }
+    .heading-lg { font-size: 32px; }
+}
+h1, h2, h3, h4, p, a { color: inherit; text-decoration: none; }
+
+/* 
+==================================================
+   HEADER & NAV
+================================================== 
+*/
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: var(--spacing-22) 0; color: var(--color-marble-white); transition: all 0.3s ease; }
+.header-scrolled { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); color: var(--color-obsidian-ink); padding: var(--spacing-15) 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.header-inner { display: flex; justify-content: space-between; align-items: center; }
+.main-nav { display: flex; gap: var(--spacing-15); align-items: center; }
+.main-nav a { font-size: 17px; font-weight: 400; position: relative; padding-bottom: 4px; }
+.main-nav a::after {
+    content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+    background-color: currentColor; transition: width 0.3s ease;
+}
+.main-nav a:hover::after { width: 100%; }
+@media (max-width: 768px) { .main-nav { display: none; } }
+
+/* 
+==================================================
+   LAYOUT & BANDS
+================================================== 
+*/
+.container { max-width: var(--page-max-width); margin: 0 auto; padding: 0 24px; width: 100%; }
+.section-band { padding: 150px 0; background-color: var(--color-marble-white); color: var(--color-obsidian-ink); }
+.dark-dusk { background: var(--color-dusk-blue-black); color: var(--color-marble-white); }
+.midnight-band { background: var(--color-midnight-slate); color: var(--color-marble-white); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 1000px; padding: var(--spacing-15) var(--spacing-22); font-size: 17px; font-weight: 700; cursor: pointer; border: none; transition: opacity 0.2s ease; }
+.btn:hover { opacity: 0.8; }
+.btn-filled { background-color: var(--color-obsidian-ink); color: var(--color-marble-white); }
+.dark-dusk .btn-filled, .dark-midnight .btn-filled { background-color: var(--color-marble-white); color: var(--color-obsidian-ink); }
+.btn-ghost { background-color: transparent; border: 1px solid var(--color-obsidian-ink); color: var(--color-obsidian-ink); }
+.dark-dusk .btn-ghost, .dark-midnight .btn-ghost { border: 1px solid var(--color-marble-white); color: var(--color-marble-white); }
+.btn-accent { background-color: var(--color-copper-clay); color: var(--color-marble-white); }
+.btn-group { display: flex; gap: var(--spacing-13); margin-top: var(--spacing-31); }
+
+/* 
+==================================================
+   FLYHYER SPECIFIC SECTIONS
+================================================== 
+*/
+
+/* 1. HERO SCROLL-ANIMATED */
+.hero-wrapper {
+    height: 150vh; /* Extra height to allow scrolling before the next section overlaps */
+    position: relative;
+    background-color: var(--color-marble-white);
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    background-image: url('assets/dark-hero-bg.png');
+    background-size: cover;
+    background-position: center bottom;
+}
+.hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.7) 100%);
+    z-index: 0;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    color: var(--color-marble-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-text .subheading {
+    color: var(--color-bone) !important;
+}
+
+.hero-text .btn-filled { background-color: var(--color-marble-white); color: var(--color-obsidian-ink); }
+.hero-text .btn-ghost { border-color: var(--color-marble-white); color: var(--color-marble-white); }
+
+/* 2. USPS (4 columns) */
+.usps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-23);
+    margin-top: var(--spacing-60);
+}
+@media (max-width: 768px) {
+    .usps-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+    .usps-grid { grid-template-columns: 1fr; }
+}
+
+/* 3. SOLUTIONS (2 big cards) */
+.solutions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0; /* FlyHyer pushes these tight, sometimes full bleed */
+    width: 100%;
+    max-width: 100%; /* Go beyond container */
+    padding: 0;
+}
+.solution-card {
+    position: relative;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: var(--spacing-68);
+    overflow: hidden;
+    color: var(--color-marble-white);
+}
+.solution-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 13, 16, 0.4);
+    z-index: 1;
+}
+.solution-content {
+    position: absolute;
+    bottom: var(--spacing-36);
+    left: var(--spacing-36);
+    right: var(--spacing-36);
+    background: rgba(0, 13, 16, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: var(--spacing-22);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--color-marble-white);
+    z-index: 2;
+}
+
+.solution-content p {
+    color: var(--color-bone) !important;
+}
+.solution-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 0;
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.solution-card:hover .solution-bg {
+    transform: scale(1.05);
+}
+@media (max-width: 768px) {
+    .solutions-grid { grid-template-columns: 1fr; }
+    .solution-card { height: 400px; padding: var(--spacing-31); }
+}
+
+/* 4. POPULAR DESTINATIONS SLIDER */
+.slider-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: var(--spacing-23);
+    padding-bottom: var(--spacing-31);
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.slider-container::-webkit-scrollbar { display: none; }
+.slider-item {
+    min-width: 300px;
+    scroll-snap-align: start;
+    position: relative;
+}
+.slider-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: var(--spacing-15);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: block;
+}
+.slider-item:hover img {
+    transform: scale(1.05);
+}
+.slider-title {
+    margin-top: var(--spacing-15);
+    font-weight: 700;
+}
+
+/* 5. FLIGHT MANAGER / SPLIT SCREEN */
+.split-screen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.split-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    min-height: 600px;
+}
+.split-content {
+    padding: var(--spacing-119) var(--spacing-68);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+@media (max-width: 768px) {
+    .split-screen { grid-template-columns: 1fr; }
+    .split-image img { min-height: 400px; }
+    .split-content { padding: var(--spacing-60) var(--spacing-31); }
+}
+
+/* 6. THE APPROACH (Feature lists) */
+.feature-list { display: flex; flex-direction: column; }
+.feature-item {
+    border-top: 1px solid var(--color-ash-gray);
+    padding-top: var(--spacing-38);
+    padding-bottom: var(--spacing-38);
+}
+.feature-item:last-child { border-bottom: 1px solid var(--color-ash-gray); }
+.dark-dusk .feature-item, .dark-midnight .feature-item { border-color: rgba(255,255,255,0.2); }
